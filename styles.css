@@ -1,0 +1,259 @@
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.subheading {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-buttons button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+  background: #0056b3;
+}
+
+.filter-buttons .count {
+  background: #fff;
+  color: #007bff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.gallery.show {
+  opacity: 1;
+}
+
+.gallery-item {
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.gallery-item.visible {
+  transform: scale(1);
+  opacity: 1;
+}
+.gallery-item {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* fixed aspect ratio, adjust as you like */
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill container, crop if needed */
+  display: block;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.03);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.lightbox img.enlarged {
+  max-width: 90%;
+  max-height: 85vh;
+  border-radius: 10px;
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 2.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  color: #333;
+  user-select: none;
+}
+
+#theme-toggle:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background: #121212;
+  color: #eee;
+}
+
+body.dark-mode h1,
+body.dark-mode .subheading,
+body.dark-mode .page-footer,
+body.dark-mode .loading {
+  color: #ccc;
+}
+
+body.dark-mode .filter-buttons button {
+  background: #333;
+  color: #ddd;
+}
+
+body.dark-mode .filter-buttons button:hover,
+body.dark-mode .filter-buttons button.active {
+  background: #555;
+  color: #fff;
+}
+
+body.dark-mode .filter-buttons .count {
+  background: #222;
+  color: #a0c4ff;
+}
+
+body.dark-mode .gallery-item {
+  box-shadow: 0 4px 8px rgba(255 255 255 / 0.1);
+}
+
+body.dark-mode .gallery-item img:hover {
+  transform: scale(1.05);
+}
+
+body.dark-mode .lightbox {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+body.dark-mode .lightbox .close {
+  color: #eee;
+}
+
+body.dark-mode #theme-toggle {
+  color: #eee;
+}
+
+/* Optional: smooth theme transition */
+body, .filter-buttons button, .gallery-item, .lightbox {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.page-header {
+  position: relative;
+  padding: 20px 0 40px;
+  text-align: center;
+}
+
+.theme-toggle-wrapper {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  color: #333;
+  user-select: none;
+  padding: 0;
+}
+
+#theme-toggle:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}

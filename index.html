@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Image Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Image Gallery</h1>
+    <div class="theme-toggle-wrapper">
+    <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">🌙</button>
+  </div>
+    <p class="subheading">Browse by category and view images in fullscreen</p>
+  </header>
+
+  <main>
+
+    <!-- Filter Buttons -->
+    <nav class="filter-nav" aria-label="Gallery Filters">
+      <ul class="filter-buttons">
+        <li><button data-filter="all" class="active">All <span class="count">0</span></button></li>
+        <li><button data-filter="Nature">Nature <span class="count">0</span></button></li>
+        <li><button data-filter="People">People <span class="count">0</span></button></li>
+        <li><button data-filter="Abstract">Abstract <span class="count">0</span></button></li>
+      </ul>
+    </nav>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" role="status" aria-live="polite">Loading gallery...</div>
+
+    <!-- Gallery Images -->
+    <section class="gallery" aria-label="Image Gallery">
+
+      <!-- Nature -->
+      <div class="gallery-item" data-category="Nature">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPnwAt6yWGcMWkXHBqPRgq7mgo4OramPWw_w&s" alt="Nature Scene 1" />
+      </div>
+      <div class="gallery-item" data-category="Nature">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk8_uvrm1YAyEyGoEyo_PjFsCuKzxeAjlsgQ&s" alt="Nature Scene 2" />
+      </div>
+
+      <!-- People -->
+      <div class="gallery-item" data-category="People">
+        <img src="https://www.profoto.com/contentassets/6480dced40f4428eb1cd5e12a822572e/lindsay-adler-male-portrait-photography-final-image-banner.jpg?format=webp" alt="Person Portrait 1" />
+      </div>
+      <div class="gallery-item" data-category="People">
+        <img src="https://www.yurtspor.com/img/full/cristiano-ronaldo-forma-giyecegi-takimi-acikladi.webp" alt="Person Portrait 2" />
+      </div>
+
+      <!-- Abstract -->
+      <div class="gallery-item" data-category="Abstract">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm1kLWIiyIkkBkGVE3yDmaUVzq6qI1nMzK0zNVka37bHp4UUZgVCTGDYiryjVsgaeJsNM&usqp=CAU" alt="Abstract Design 1" />
+      </div>
+      <div class="gallery-item" data-category="Abstract">
+        <img src="https://img.freepik.com/premium-photo/colorful-abstract-design-with-star-design-center_875004-1732.jpg" alt="Abstract Design 2" />
+      </div>
+
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" style="display: none;" role="dialog" aria-modal="true" aria-label="Enlarged Image Viewer">
+      <img src="" class="enlarged" alt="Expanded view" />
+      <span class="close" aria-label="Close lightbox">&times;</span>
+    </div>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2025 Image Gallery. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
